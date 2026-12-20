@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artificial Neural Network - Tech Blog</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #071b1b;
+    color: #e0f2f1;
+    line-height: 1.8;
+}
+
+header {
+    background: linear-gradient(135deg, #064e3b, #0891b2, #0f766e);
+    padding: 70px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 45px;
+    color: white;
+}
+
+header p {
+    font-size: 18px;
+    color: #cffafe;
+    margin-top: 10px;
+}
+
+nav {
+    background: #0b2928;
+    padding: 16px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: #67e8f9;
+    text-decoration: none;
+    margin: 0 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+section {
+    background: #10312e;
+    border: 1px solid #17665d;
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px #00000040;
+}
+
+section:hover {
+    transform: translateY(-4px);
+    border-color: #22d3ee;
+}
+
+h2 {
+    color: #5eead4;
+    margin-bottom: 15px;
+    border-left: 4px solid #06b6d4;
+    padding-left: 12px;
+}
+
+h3 {
+    color: #67e8f9;
+    margin: 15px 0 8px;
+}
+
+p {
+    color: #cbdedb;
+    margin-bottom: 12px;
+}
+
+ul {
+    margin-left: 25px;
+    color: #ccfbf1;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.highlight {
+    background: #164e49;
+    border-left: 4px solid #22d3ee;
+    padding: 16px;
+    margin: 18px 0;
+    border-radius: 8px;
+}
+
+pre {
+    background: #041311;
+    color: #5eead4;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin-top: 12px;
+    font-size: 14px;
+    border: 1px solid #155e55;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: linear-gradient(135deg, #164e49, #123c45);
+    padding: 20px;
+    border: 1px solid #0e9488;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 0 15px #06b6d466;
+    transform: scale(1.02);
+}
+
+footer {
+    background: #0b2928;
+    padding: 25px;
+    text-align: center;
+    color: #5eead4;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Artificial Neural Network</h1>
+    <p>Understanding the Power of Brain-Inspired Computing</p>
+</header>
+
+<nav>
+    <a href="#intro">Introduction</a>
+    <a href="#structure">Structure</a>
+    <a href="#working">Working</a>
+    <a href="#types">Types</a>
+    <a href="#code">Python Code</a>
+    <a href="#applications">Applications</a>
+</nav>
+
+<div class="container">
+
+<section id="intro">
+    <h2>1. Introduction to Artificial Neural Network</h2>
+
+    <p>
+    An Artificial Neural Network (ANN) is a machine
+    learning model inspired by the structure and
+    working principles of the human brain.
+    </p>
+
+    <p>
+    It consists of interconnected artificial neurons
+    that process information, identify patterns,
+    and learn from data to make predictions.
+    </p>
+
+    <div class="highlight">
+        <b>Key Idea:</b> ANN learns patterns from
+        training data and uses the learned information
+        to make predictions on new data.
+    </div>
+</section>
+
+<section id="structure">
+    <h2>2. Structure of Artificial Neural Network</h2>
+
+    <p>An ANN generally contains three main layers:</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Input Layer</h3>
+            <p>
+            Receives the input data and passes it
+            to the next layer.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Hidden Layer</h3>
+            <p>
+            Processes information using weights,
+            biases and activation functions.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Output Layer</h3>
+            <p>
+            Produces the final prediction or
+            classification result.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="highlight">
+        Input Layer → Hidden Layer → Output Layer
+    </div>
+</section>
+
+<section id="working">
+    <h2>3. How Does ANN Work?</h2>
+
+    <p>
+    Artificial Neural Networks work through a series
+    of computational steps:
+    </p>
+
+    <ul>
+        <li><b>Input:</b> Data is supplied to the network.</li>
+        <li><b>Weights:</b> Each input receives a weight.</li>
+        <li><b>Bias:</b> An additional value adjusts the output.</li>
+        <li><b>Activation:</b> Activation functions introduce non-linearity.</li>
+        <li><b>Prediction:</b> The network generates an output.</li>
+        <li><b>Backpropagation:</b> Errors are used to calculate gradients.</li>
+        <li><b>Optimization:</b> Weights are updated to reduce prediction error.</li>
+    </ul>
+
+    <div class="highlight">
+        ANN learns by repeatedly comparing predictions
+        with actual results and adjusting its parameters.
+    </div>
+</section>
+
+<section id="types">
+    <h2>4. Types of Artificial Neural Networks</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Feedforward Neural Network</h3>
+            <p>
+            Information moves from the input layer
+            towards the output layer.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Convolutional Neural Network</h3>
+            <p>
+            Commonly used for image processing,
+            object detection and recognition.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Recurrent Neural Network</h3>
+            <p>
+            Designed to process sequential data
+            such as text and time series.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Deep Neural Network</h3>
+            <p>
+            Uses multiple hidden layers to learn
+            complex patterns from data.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="code">
+    <h2>5. Practical Example Using Python</h2>
+
+    <p>
+    Below is a simple Artificial Neural Network
+    implementation using TensorFlow and Keras.
+    This example trains a model to classify
+    handwritten digits from the MNIST dataset.
+    </p>
+
+    <pre>
+import tensorflow as tf
+from tensorflow.keras import Sequential
+from tensorflow.keras.layers import Dense, Flatten
+
+# Load MNIST dataset
+(x_train, y_train), (x_test, y_test) = (
+    tf.keras.datasets.mnist.load_data()
+)
+
+# Normalize pixel values
+x_train = x_train / 255.0
+x_test = x_test / 255.0
+
+# Create ANN model
+model = Sequential([
+    Flatten(input_shape=(28, 28)),
+
+    Dense(128, activation='relu'),
+
+    Dense(64, activation='relu'),
+
+    Dense(10, activation='softmax')
+])
+
+# Compile model
+model.compile(
+    optimizer='adam',
+    loss='sparse_categorical_crossentropy',
+    metrics=['accuracy']
+)
+
+# Train model
+model.fit(
+    x_train,
+    y_train,
+    epochs=5,
+    validation_split=0.1
+)
+
+# Evaluate model
+loss, accuracy = model.evaluate(x_test, y_test)
+
+print("Test Accuracy:", accuracy)
+    </pre>
+
+    <h3>Code Explanation</h3>
+
+    <ul>
+        <li>Load the MNIST handwritten digit dataset.</li>
+        <li>Normalize the pixel values.</li>
+        <li>Create input and hidden layers.</li>
+        <li>Use ReLU and Softmax activation functions.</li>
+        <li>Train the model using the Adam optimizer.</li>
+        <li>Evaluate the model using test data.</li>
+    </ul>
+</section>
+
+<section id="applications">
+    <h2>6. Applications of ANN</h2>
+
+    <ul>
+        <li>Image and Face Recognition</li>
+        <li>Speech Recognition</li>
+        <li>Medical Diagnosis Support</li>
+        <li>Fraud Detection</li>
+        <li>Weather Prediction</li>
+        <li>Stock Market Forecasting</li>
+        <li>Recommendation Systems</li>
+        <li>Natural Language Processing</li>
+        <li>Autonomous Vehicle Technology</li>
+    </ul>
+</section>
+
+<section>
+    <h2>7. Advantages and Disadvantages</h2>
+
+    <h3>Advantages</h3>
+    <ul>
+        <li>Can learn complex patterns.</li>
+        <li>Handles large amounts of data.</li>
+        <li>Supports classification and regression.</li>
+        <li>Can improve performance through training.</li>
+    </ul>
+
+    <h3>Disadvantages</h3>
+    <ul>
+        <li>Requires sufficient training data.</li>
+        <li>Training can be computationally expensive.</li>
+        <li>Model design requires experimentation.</li>
+        <li>Some ANN models are difficult to interpret.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>8. Conclusion</h2>
+
+    <p>
+    Artificial Neural Networks are an important part
+    of modern Artificial Intelligence and Machine Learning.
+    They are inspired by biological neurons and learn
+    patterns from data through interconnected layers.
+    </p>
+
+    <p>
+    ANN technology is widely used in image recognition,
+    speech processing, prediction systems and many
+    real-world applications.
+    </p>
+
+    <div class="highlight">
+        <b>Final Thought:</b> Artificial Neural Networks
+        help computers learn from data and solve
+        complex problems intelligently.
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <p>© 2026 Artificial Neural Network Blog</p>
+    <p>Explore AI • Learn Machine Learning • Build Intelligence</p>
+</footer>
+
+</body>
+</html>
